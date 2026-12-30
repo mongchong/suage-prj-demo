@@ -3,10 +3,9 @@ import { useProfile } from '../auth/context'
 import { Empty, ErrorBox, Flash, Loading } from '../components/States'
 import { StorePicker } from '../components/StorePicker'
 import { useStoreChoice } from '../components/useStoreChoice'
-import { fetchBusinessDate, fetchPeople } from '../lib/data'
+import { api } from '../lib/data'
 import { errorMessage } from '../lib/errors'
 import { formatBusinessDate, formatTime } from '../lib/format'
-import { run, supabase } from '../lib/supabase'
 import { KIND_LABEL, type ChecklistCheck, type ChecklistItem, type ChecklistKind } from '../lib/types'
 import { useAsync } from '../lib/useAsync'
 
@@ -18,13 +17,11 @@ interface ChecklistData {
 }
 
 async function loadChecklist(storeId: string): Promise<ChecklistData> {
-  const date = await fetchBusinessDate()
+  const date = await api.businessDate()
   const [items, checks, people] = await Promise.all([
-    run<ChecklistItem[]>(
-      supabase.from('checklist_items').select('*').eq('store_id', storeId).eq('is_active', true).order('sort_order'),
-    ),
-    run<ChecklistCheck[]>(supabase.from('checklist_checks').select('*').eq('store_id', storeId).eq('business_date', date)),
-    fetchPeople([storeId]),
+    api.checklistItems({ storeId }),
+    api.checklistChecks(date, storeId),
+    api.people([storeId]),
   ])
   return { date, items, checks, people }
 }
@@ -42,11 +39,13 @@ export function ChecklistPage() {
     if (!storeId) return
     setBusyItem(item.id)
     setError(null)
-    const { error } = check
-      ? await supabase.from('checklist_checks').delete().eq('id', check.id)
-      : await supabase.from('checklist_checks').insert({ item_id: item.id, store_id: storeId })
+    try {
+      if (check) await api.removeCheck(check.id)
+      else await api.addCheck(item.id)
+    } catch (err) {
+      setError(errorMessage(err))
+    }
     setBusyItem(null)
-    if (error) setError(errorMessage(error))
     data.reload()
   }
 

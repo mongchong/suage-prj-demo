@@ -1,17 +1,14 @@
 import { createContext, useContext } from 'react'
-import type { Session } from '@supabase/supabase-js'
 import type { Profile } from '../lib/types'
 
 export interface AuthValue {
-  /** 세션을 확인하는 중 */
+  /** 로그인 상태를 확인하는 중 */
   loading: boolean
-  session: Session | null
+  signedIn: boolean
   profile: Profile | null
   profileError: unknown
-  /** 직접 로그아웃하지 않았는데 세션이 끝났을 때 true */
-  expired: boolean
-  signIn: (email: string, password: string) => Promise<void>
-  signOut: () => Promise<void>
+  signIn: (userId: string) => Promise<void>
+  signOut: () => void
   reloadProfile: () => void
 }
 

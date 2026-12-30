@@ -4,8 +4,7 @@ import { Empty, ErrorBox, Flash, Loading } from '../components/States'
 import { StorePicker } from '../components/StorePicker'
 import { useStoreChoice } from '../components/useStoreChoice'
 import { errorMessage } from '../lib/errors'
-import { run, supabase } from '../lib/supabase'
-import type { OrderItem } from '../lib/types'
+import { api } from '../lib/data'
 import { useAsync } from '../lib/useAsync'
 
 const MAX_QTY = 999
@@ -13,10 +12,7 @@ const MAX_QTY = 999
 export function OrderNewPage() {
   const navigate = useNavigate()
   const choice = useStoreChoice()
-  const items = useAsync(
-    () => run<OrderItem[]>(supabase.from('order_items').select('*').eq('is_active', true).order('sort_order')),
-    [],
-  )
+  const items = useAsync(() => api.orderItems(), [])
   const [query, setQuery] = useState('')
   const [qty, setQty] = useState<Record<string, number>>({})
   const [note, setNote] = useState('')
@@ -32,13 +28,14 @@ export function OrderNewPage() {
     if (sending || chosen.length === 0 || !choice.storeId) return
     setSending(true)
     setError(null)
-    const { error } = await supabase.rpc('create_order_request', {
-      p_store_id: choice.storeId,
-      p_note: note,
-      p_lines: chosen.map(([order_item_id, quantity]) => ({ order_item_id, quantity })),
-    })
-    if (error) {
-      setError(errorMessage(error))
+    try {
+      await api.createOrderRequest(
+        choice.storeId,
+        note,
+        chosen.map(([order_item_id, quantity]) => ({ order_item_id, quantity })),
+      )
+    } catch (err) {
+      setError(errorMessage(err))
       setSending(false)
       return
     }

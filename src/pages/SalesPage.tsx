@@ -3,10 +3,9 @@ import { useProfile } from '../auth/context'
 import { Empty, ErrorBox, Flash, Loading } from '../components/States'
 import { StorePicker } from '../components/StorePicker'
 import { useStoreChoice } from '../components/useStoreChoice'
-import { fetchBusinessDate, fetchPeople } from '../lib/data'
+import { api } from '../lib/data'
 import { salesSaveMessage } from '../lib/errors'
 import { formatBusinessDate, formatDateTime, formatNumber, formatWon, parseMoney, salesTotal } from '../lib/format'
-import { run, supabase } from '../lib/supabase'
 import type { SalesReport, SalesReportLog, SalesValues } from '../lib/types'
 import { useAsync } from '../lib/useAsync'
 
@@ -18,19 +17,10 @@ interface SalesData {
 }
 
 async function loadSales(storeId: string, withLogs: boolean): Promise<SalesData> {
-  const date = await fetchBusinessDate()
-  const [report, people] = await Promise.all([
-    run<SalesReport | null>(
-      supabase.from('sales_reports').select('*').eq('store_id', storeId).eq('business_date', date).maybeSingle(),
-    ),
-    fetchPeople([storeId]),
-  ])
-  const logs =
-    report && withLogs
-      ? await run<SalesReportLog[]>(
-          supabase.from('sales_report_logs').select('*').eq('report_id', report.id).order('changed_at', { ascending: false }),
-        )
-      : []
+  const date = await api.businessDate()
+  const [reports, people] = await Promise.all([api.salesReports(date, storeId), api.people([storeId])])
+  const report = reports[0] ?? null
+  const logs = report && withLogs ? await api.salesLogs(report.id) : []
   return { date, report, logs, people }
 }
 
@@ -192,14 +182,15 @@ function SalesForm({
     setBusy(true)
     setError(null)
     const values = { ...amounts, note: note.trim() || null }
-    const { error } = report
-      ? await supabase.from('sales_reports').update(values).eq('id', report.id).select('id').single()
-      : await supabase.from('sales_reports').insert({ store_id: storeId, ...values }).select('id').single()
-    setBusy(false)
-    if (error) {
-      setError(salesSaveMessage(error))
+    try {
+      if (report) await api.updateSales(report.id, values)
+      else await api.insertSales(storeId, values)
+    } catch (err) {
+      setBusy(false)
+      setError(salesSaveMessage(err))
       return
     }
+    setBusy(false)
     onSaved(report ? '고친 내용을 저장했습니다' : '마감 보고를 보냈습니다')
   }
 

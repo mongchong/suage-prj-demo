@@ -1,0 +1,31 @@
+name: DB 설계 테스트 (수동 실행)
+
+# 목업은 Supabase를 쓰지 않는다. 이 워크플로는 나중에 실제 버전으로 넘어갈 때
+# supabase/migrations의 권한 설계를 로컬 Supabase에 대고 확인하는 용도다.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  db:
+    name: DB 권한 테스트 (로컬 Supabase)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: npm
+      - run: npm ci
+      - name: Supabase 시작 (마이그레이션 + seed.sql)
+        run: npx supabase start -x studio,imgproxy,storage-api,realtime,edge-runtime,logflare,vector,supavisor,mailpit
+      - name: 로컬 키를 환경 변수로
+        run: |
+          npx supabase status -o env \
+            --override-name api.url=SUPABASE_URL,auth.publishable_key=SUPABASE_PUBLISHABLE_KEY,auth.secret_key=SUPABASE_SECRET_KEY \
+            | grep -E '^(SUPABASE_URL|SUPABASE_PUBLISHABLE_KEY|SUPABASE_SECRET_KEY)=' | sed 's/"//g' >> "$GITHUB_ENV"
+          echo "DEMO_PASSWORD=ci-$(openssl rand -hex 16)" >> "$GITHUB_ENV"
+      - run: npm run db:seed-demo
+      - run: npm run test:db

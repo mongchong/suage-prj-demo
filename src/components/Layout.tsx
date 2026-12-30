@@ -17,8 +17,9 @@ export function AppHeader() {
     <header className="app-header">
       <div className="app-header-inner">
         <span className="app-name">지점관리 (시범용)</span>
+        <span className="mock-tag">목업</span>
         {profile && (
-          <button type="button" className="header-btn" onClick={() => void signOut()}>
+          <button type="button" className="header-btn" onClick={signOut}>
             로그아웃
           </button>
         )}

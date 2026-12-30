@@ -2,11 +2,8 @@ import { useState } from 'react'
 import { useProfile } from '../auth/context'
 import { errorMessage } from '../lib/errors'
 import { formatBusinessDate, formatDateTime } from '../lib/format'
-import { supabase } from '../lib/supabase'
+import { api } from '../lib/data'
 import { STATUS_LABEL, type OrderRequest, type OrderStatus } from '../lib/types'
-
-export const ORDER_SELECT =
-  'id, store_id, business_date, status, note, requested_by, created_at, closed_by, closed_at, stores(name), order_request_lines(item_name, unit, quantity)'
 
 export function OrderCard({
   order,
@@ -28,10 +25,14 @@ export function OrderCard({
     if (status === 'cancelled' && !window.confirm('이 발주 요청을 취소할까요?')) return
     setBusy(true)
     setError(null)
-    const { error } = await supabase.rpc('close_order_request', { p_id: order.id, p_status: status })
-    setBusy(false)
-    if (error) setError(errorMessage(error))
-    else onChanged()
+    try {
+      await api.closeOrderRequest(order.id, status)
+      onChanged()
+    } catch (err) {
+      setError(errorMessage(err))
+    } finally {
+      setBusy(false)
+    }
   }
 
   const lines = order.order_request_lines ?? []

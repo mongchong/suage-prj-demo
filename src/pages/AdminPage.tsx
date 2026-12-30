@@ -2,7 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { useProfile } from '../auth/context'
 import { Empty, ErrorBox, Flash, Loading } from '../components/States'
 import { errorMessage } from '../lib/errors'
-import { run, supabase } from '../lib/supabase'
+import { api } from '../lib/data'
 import {
   KIND_LABEL,
   ROLE_LABEL,
@@ -42,22 +42,24 @@ export function AdminPage() {
 }
 
 function useAllStores() {
-  return useAsync(() => run<Store[]>(supabase.from('stores').select('id, name, is_active').order('name')), [])
+  return useAsync<Store[]>(() => api.allStores(), [])
 }
 
 /** 저장 버튼 하나의 진행 상태와 결과 문구 */
 function useSaver() {
   const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState<{ text: string; tone: 'ok' | 'error' } | null>(null)
-  async function save(action: () => PromiseLike<{ error: unknown }>, ok: string, after?: () => void) {
+  async function save(action: () => Promise<unknown>, ok: string, after?: () => void) {
     setBusy(true)
     setMessage(null)
-    const { error } = await action()
-    setBusy(false)
-    if (error) setMessage({ text: errorMessage(error), tone: 'error' })
-    else {
+    try {
+      await action()
       setMessage({ text: ok, tone: 'ok' })
       after?.()
+    } catch (err) {
+      setMessage({ text: errorMessage(err), tone: 'error' })
+    } finally {
+      setBusy(false)
     }
   }
   return { busy, message, save }
@@ -67,16 +69,15 @@ function useSaver() {
 // 발주 품목
 // ---------------------------------------------------------------------------
 function OrderItemsAdmin() {
-  const items = useAsync(() => run<OrderItem[]>(supabase.from('order_items').select('*').order('sort_order').order('name')), [])
+  const items = useAsync<OrderItem[]>(() => api.orderItems(true), [])
   const [name, setName] = useState('')
   const [unit, setUnit] = useState('')
   const saver = useSaver()
 
   function add(e: FormEvent) {
     e.preventDefault()
-    const nextOrder = Math.max(0, ...(items.data ?? []).map((i) => i.sort_order)) + 1
     void saver.save(
-      () => supabase.from('order_items').insert({ name: name.trim(), unit: unit.trim(), sort_order: nextOrder }),
+      () => api.addOrderItem(name, unit),
       '품목을 추가했습니다',
       () => {
         setName('')
@@ -124,7 +125,7 @@ function OrderItemRow({ item, onChanged }: { item: OrderItem; onChanged: () => v
   const [order, setOrder] = useState(String(item.sort_order))
   const saver = useSaver()
   const update = (values: Partial<OrderItem>, ok: string) =>
-    void saver.save(() => supabase.from('order_items').update(values).eq('id', item.id), ok, onChanged)
+    void saver.save(() => api.updateOrderItem(item.id, values), ok, onChanged)
 
   return (
     <div className={item.is_active ? 'card stack' : 'card stack hidden-item'}>
@@ -180,22 +181,16 @@ function ChecklistAdmin() {
   const saver = useSaver()
   const sid = storeId ?? stores.data?.[0]?.id ?? null
 
-  const items = useAsync(
-    () =>
-      sid
-        ? run<ChecklistItem[]>(
-            supabase.from('checklist_items').select('*').eq('store_id', sid).eq('kind', kind).order('sort_order'),
-          )
-        : Promise.resolve([] as ChecklistItem[]),
+  const items = useAsync<ChecklistItem[]>(
+    () => (sid ? api.checklistItems({ storeId: sid, kind, includeHidden: true }) : Promise.resolve([])),
     [sid, kind],
   )
 
   function add(e: FormEvent) {
     e.preventDefault()
     if (!sid) return
-    const nextOrder = Math.max(0, ...(items.data ?? []).map((i) => i.sort_order)) + 1
     void saver.save(
-      () => supabase.from('checklist_items').insert({ store_id: sid, kind, title: title.trim(), sort_order: nextOrder }),
+      () => api.addChecklistItem(sid, kind, title),
       '항목을 추가했습니다',
       () => {
         setTitle('')
@@ -255,7 +250,7 @@ function ChecklistItemRow({ item, onChanged }: { item: ChecklistItem; onChanged:
   const [order, setOrder] = useState(String(item.sort_order))
   const saver = useSaver()
   const update = (values: Partial<ChecklistItem>, ok: string) =>
-    void saver.save(() => supabase.from('checklist_items').update(values).eq('id', item.id), ok, onChanged)
+    void saver.save(() => api.updateChecklistItem(item.id, values), ok, onChanged)
 
   return (
     <div className={item.is_active ? 'card stack' : 'card stack hidden-item'}>
@@ -297,20 +292,14 @@ function ChecklistItemRow({ item, onChanged }: { item: ChecklistItem; onChanged:
 // ---------------------------------------------------------------------------
 function PeopleAdmin() {
   const stores = useAllStores()
-  const people = useAsync(
-    () =>
-      run<Profile[]>(
-        supabase.from('profiles').select('id, display_name, role, store_id, is_active').order('is_active').order('display_name'),
-      ),
-    [],
-  )
+  const people = useAsync<Profile[]>(() => api.profiles(), [])
   if (stores.error) return <ErrorBox error={stores.error} onRetry={stores.reload} />
   if (people.error) return <ErrorBox error={people.error} onRetry={people.reload} />
   if (!stores.data || !people.data) return <Loading />
   return (
     <div className="stack">
       <p className="sub">
-        새 계정은 Supabase 대시보드에서 만듭니다. 만든 계정은 여기에서 매장과 역할을 정하고 켜야 쓸 수 있습니다.
+        새 계정은 관리자가 따로 만듭니다(목업에서는 "신규 직원 예시"가 승인 대기 계정입니다). 여기에서 매장과 역할을 정하고 켜야 쓸 수 있습니다.
       </p>
       {people.data.length === 0 ? (
         <Empty>계정이 없습니다.</Empty>
@@ -333,14 +322,12 @@ function PersonRow({ person, stores, onChanged }: { person: Profile; stores: Sto
   function save() {
     void saver.save(
       () =>
-        supabase
-          .from('profiles')
-          .update(
-            self
-              ? { display_name: name.trim() }
-              : { display_name: name.trim(), role, store_id: role === 'owner' ? null : storeId || null, is_active: active },
-          )
-          .eq('id', person.id),
+        api.updateProfile(
+          person.id,
+          self
+            ? { display_name: name }
+            : { display_name: name, role, store_id: role === 'owner' ? null : storeId || null, is_active: active },
+        ),
       '저장했습니다',
       onChanged,
     )

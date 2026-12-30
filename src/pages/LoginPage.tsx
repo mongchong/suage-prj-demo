@@ -1,61 +1,76 @@
-import { useState, type FormEvent } from 'react'
+import { useState } from 'react'
 import { Navigate } from 'react-router'
 import { useAuth } from '../auth/context'
 import { AppHeader } from '../components/Layout'
+import { ErrorBox, Loading } from '../components/States'
+import { api } from '../lib/data'
 import { errorMessage } from '../lib/errors'
+import { ROLE_LABEL } from '../lib/types'
+import { useAsync } from '../lib/useAsync'
 
+/** 목업 로그인: 예시 계정을 골라 들어간다. 실제 버전에서는 이메일과 비밀번호로 바뀐다. */
 export function LoginPage() {
-  const { session, signIn, expired } = useAuth()
-  const [email, setEmail] = useState('')
-  const [password, setPassword] = useState('')
-  const [busy, setBusy] = useState(false)
+  const { signedIn, signIn } = useAuth()
+  const accounts = useAsync(() => api.demoAccounts(), [])
+  const [busy, setBusy] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
 
-  if (session) return <Navigate to="/" replace />
+  if (signedIn) return <Navigate to="/" replace />
 
-  async function submit(e: FormEvent) {
-    e.preventDefault()
-    setBusy(true)
+  async function enter(userId: string) {
+    setBusy(userId)
     setError(null)
     try {
-      await signIn(email.trim(), password)
+      await signIn(userId)
     } catch (err) {
       setError(errorMessage(err))
-      setBusy(false)
+      setBusy(null)
     }
+  }
+
+  function reset() {
+    if (!window.confirm('예시 데이터를 처음 상태로 되돌릴까요? 이 브라우저에서 입력한 내용이 지워집니다.')) return
+    api.reset()
+    accounts.reload()
   }
 
   return (
     <>
       <AppHeader />
       <main className="page page-narrow">
-        <h1>로그인</h1>
-        {expired && <p className="notice">로그인이 만료되었습니다. 다시 로그인해 주세요.</p>}
-        <form className="stack" onSubmit={submit}>
-          <label className="field">
-            <span>이메일</span>
-            <input type="email" autoComplete="username" required value={email} onChange={(e) => setEmail(e.target.value)} />
-          </label>
-          <label className="field">
-            <span>비밀번호</span>
-            <input
-              type="password"
-              autoComplete="current-password"
-              required
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-            />
-          </label>
-          {error && (
-            <p className="notice notice-error" role="alert">
-              {error}
-            </p>
-          )}
-          <button type="submit" className="btn btn-primary btn-block" disabled={busy}>
-            {busy ? '로그인하는 중…' : '로그인'}
-          </button>
-        </form>
-        <p className="sub">계정은 사장님이 만들어 드립니다. 회원가입은 받지 않습니다.</p>
+        <h1>예시 계정으로 들어가기</h1>
+        <p className="notice">
+          화면을 눌러 보기 위한 목업입니다. 모든 데이터는 가상이며 이 브라우저에만 저장됩니다. 실제 버전에서는 이메일과
+          비밀번호로 로그인합니다.
+        </p>
+        {accounts.error ? (
+          <ErrorBox error={accounts.error} onRetry={accounts.reload} />
+        ) : !accounts.data ? (
+          <Loading />
+        ) : (
+          <ul className="account-list">
+            {accounts.data.map((a) => (
+              <li key={a.id}>
+                <button type="button" className="account-btn" disabled={busy !== null} onClick={() => void enter(a.id)}>
+                  <strong>{a.display_name}</strong>
+                  <span>
+                    {a.is_active ? ROLE_LABEL[a.role] : '승인 대기'}
+                    {a.storeName ? ` · ${a.storeName}` : a.role === 'owner' && a.is_active ? ' · 모든 매장' : ''}
+                  </span>
+                  <small>{a.email}</small>
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+        {error && (
+          <p className="notice notice-error" role="alert">
+            {error}
+          </p>
+        )}
+        <button type="button" className="btn btn-block" onClick={reset}>
+          예시 데이터 처음으로 되돌리기
+        </button>
       </main>
     </>
   )

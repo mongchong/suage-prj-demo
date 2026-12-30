@@ -16,7 +16,7 @@ import { SalesPage } from './pages/SalesPage'
 import { StatusPage } from './pages/StatusPage'
 
 function RequireActive() {
-  const { loading, session, profile, profileError, reloadProfile } = useAuth()
+  const { loading, signedIn, profile, profileError, reloadProfile } = useAuth()
   if (loading) {
     return (
       <>
@@ -27,7 +27,7 @@ function RequireActive() {
       </>
     )
   }
-  if (!session) return <Navigate to="/login" replace />
+  if (!signedIn) return <Navigate to="/login" replace />
   if (profileError || !profile) {
     return (
       <>

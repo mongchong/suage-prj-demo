@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useProfile } from '../auth/context'
-import { fetchStores } from '../lib/data'
+import { api } from '../lib/data'
 import { useAsync } from '../lib/useAsync'
 import type { Store } from '../lib/types'
 
@@ -12,7 +12,7 @@ const STORAGE_KEY = 'selected-store'
  */
 export function useStoreChoice() {
   const profile = useProfile()
-  const stores = useAsync<Store[]>(fetchStores, [])
+  const stores = useAsync<Store[]>(() => api.stores(), [])
   const [chosen, setChosen] = useState<string | null>(() => localStorage.getItem(STORAGE_KEY))
   const canChoose = profile.role === 'owner'
   const list = stores.data ?? []

@@ -21,7 +21,7 @@ export function ErrorBox({ error, onRetry }: { error: unknown; onRetry?: () => v
     <div className="notice notice-error" role="alert">
       <p>{errorMessage(error)}</p>
       {expired ? (
-        <button type="button" className="btn" onClick={() => void signOut()}>
+        <button type="button" className="btn" onClick={signOut}>
           다시 로그인
         </button>
       ) : (

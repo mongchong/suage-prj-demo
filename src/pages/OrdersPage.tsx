@@ -1,11 +1,10 @@
 import { useState } from 'react'
 import { Link, useLocation } from 'react-router'
 import { useProfile } from '../auth/context'
-import { ORDER_SELECT, OrderCard } from '../components/OrderCard'
+import { OrderCard } from '../components/OrderCard'
 import { Empty, ErrorBox, Flash, Loading } from '../components/States'
-import { fetchPeople } from '../lib/data'
-import { run, supabase } from '../lib/supabase'
-import { STATUS_LABEL, type OrderRequest, type OrderStatus } from '../lib/types'
+import { api } from '../lib/data'
+import { STATUS_LABEL, type OrderStatus } from '../lib/types'
 import { useAsync } from '../lib/useAsync'
 
 const TABS: OrderStatus[] = ['requested', 'done', 'cancelled']
@@ -18,10 +17,8 @@ export function OrdersPage() {
   const [mineOnly, setMineOnly] = useState(false)
 
   const data = useAsync(async () => {
-    let q = supabase.from('order_requests').select(ORDER_SELECT).eq('status', status).order('created_at', { ascending: false }).limit(50)
-    if (mineOnly) q = q.eq('requested_by', profile.id)
-    const orders = await run<OrderRequest[]>(q)
-    const people = await fetchPeople(orders.map((o) => o.store_id))
+    const orders = await api.orderRequests({ status, mineOnly })
+    const people = await api.people(orders.map((o) => o.store_id))
     return { orders, people }
   }, [status, mineOnly, profile.id])
 

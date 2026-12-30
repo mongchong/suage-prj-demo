@@ -54,3 +54,13 @@ export function formatBusinessDate(date: string): string {
   const weekday = WEEKDAYS[new Date(Date.UTC(y, m - 1, d)).getUTCDay()]
   return `${y}년 ${m}월 ${d}일 (${weekday})`
 }
+
+const seoulDate = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' })
+
+/**
+ * 영업일: 한국 시간 새벽 5시에 바뀐다. 새벽 1시는 전날 영업일이다.
+ * (DB 설계의 current_business_date()와 같은 계산)
+ */
+export function businessDateAt(at: Date): string {
+  return seoulDate.format(new Date(at.getTime() - 5 * 60 * 60 * 1000))
+}

@@ -1,31 +1,25 @@
 import { useState } from 'react'
-import { ORDER_SELECT, OrderCard } from '../components/OrderCard'
+import { OrderCard } from '../components/OrderCard'
 import { Empty, ErrorBox, Loading } from '../components/States'
-import { fetchBusinessDate, fetchPeople, fetchStores } from '../lib/data'
+import { api } from '../lib/data'
 import { formatBusinessDate, formatWon } from '../lib/format'
 import { summarizeStatus } from '../lib/status'
-import { run, supabase } from '../lib/supabase'
-import type { OrderRequest } from '../lib/types'
 import { useAsync } from '../lib/useAsync'
 
 async function loadStatus(date: string) {
   const [stores, reports, items, checks, pending] = await Promise.all([
-    fetchStores(),
-    run<{ store_id: string; total: number }[]>(supabase.from('sales_reports').select('store_id, total').eq('business_date', date)),
-    run<{ id: string; store_id: string }[]>(supabase.from('checklist_items').select('id, store_id').eq('is_active', true)),
-    run<{ item_id: string; store_id: string }[]>(
-      supabase.from('checklist_checks').select('item_id, store_id').eq('business_date', date),
-    ),
-    run<OrderRequest[]>(
-      supabase.from('order_requests').select(ORDER_SELECT).eq('status', 'requested').order('created_at'),
-    ),
+    api.stores(),
+    api.salesReports(date),
+    api.checklistItems({}),
+    api.checklistChecks(date),
+    api.orderRequests({ status: 'requested', ascending: true }),
   ])
-  const people = await fetchPeople(pending.map((o) => o.store_id))
+  const people = await api.people(pending.map((o) => o.store_id))
   return { summary: summarizeStatus({ stores, reports, items, checks, pending }), pending, people }
 }
 
 export function StatusPage() {
-  const today = useAsync(fetchBusinessDate, [])
+  const today = useAsync(() => api.businessDate(), [])
   const [picked, setDate] = useState<string | null>(null)
   const date = picked ?? today.data ?? null
 
