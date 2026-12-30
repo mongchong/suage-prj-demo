@@ -1,0 +1,640 @@
+:root {
+  /* 색은 여기에서만 바꾼다 */
+  --color-primary: #c31f13;
+  --color-background: #ffffff;
+  --color-text: #1c1a19;
+  --color-sub-text: #66605d;
+  --color-line: #ddd7d4;
+  --color-soft-background: #f6f2f0;
+  --color-done: #3e6b2b;
+  --color-on-primary: #ffffff;
+
+  --radius: 4px;
+  --touch: 44px;
+  --gap: 12px;
+
+  font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--color-text);
+  background: var(--color-background);
+  -webkit-text-size-adjust: 100%;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  overflow-x: hidden;
+}
+
+body {
+  min-width: 320px;
+}
+
+h1 {
+  font-size: 1.3rem;
+  margin: 8px 0 12px;
+}
+
+h2 {
+  font-size: 1.05rem;
+  margin: 24px 0 8px;
+}
+
+p {
+  margin: 0 0 8px;
+}
+
+a {
+  color: var(--color-primary);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+/* ---------- 상단 ---------- */
+.app-header {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.app-header-inner {
+  max-width: 720px;
+  margin: 0 auto;
+  min-height: 52px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.app-name {
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.header-btn {
+  min-height: var(--touch);
+  padding: 0 12px;
+  background: transparent;
+  color: var(--color-on-primary);
+  border: 1px solid rgb(255 255 255 / 60%);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.who {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 8px 16px 0;
+  color: var(--color-sub-text);
+  font-size: 0.9rem;
+}
+
+.app-nav {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 8px 16px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+  gap: 6px;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.nav-link {
+  min-height: var(--touch);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 4px 6px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  text-decoration: none;
+  color: var(--color-text);
+  font-size: 0.92rem;
+}
+
+.nav-link.active {
+  background: var(--color-soft-background);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+/* ---------- 본문 ---------- */
+.page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 12px 16px 48px;
+}
+
+.page-narrow {
+  max-width: 420px;
+}
+
+.sub {
+  color: var(--color-sub-text);
+  font-size: 0.9rem;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+
+.state {
+  padding: 24px 0;
+  color: var(--color-sub-text);
+  text-align: center;
+}
+
+.state-empty {
+  background: var(--color-soft-background);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+
+.notice {
+  padding: 12px;
+  border: 1px solid var(--color-line);
+  border-left: 4px solid var(--color-sub-text);
+  border-radius: var(--radius);
+  background: var(--color-soft-background);
+  margin: 8px 0;
+  overflow-wrap: anywhere;
+}
+
+.notice p:last-child {
+  margin-bottom: 0;
+}
+
+.notice-error {
+  border-left-color: var(--color-primary);
+}
+
+.notice-error .btn {
+  margin-top: 8px;
+}
+
+.notice-ok {
+  border-left-color: var(--color-done);
+}
+
+/* ---------- 입력 ---------- */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  margin-bottom: 8px;
+}
+
+.field > span:first-child {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.field-inline {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+
+.field-inline > span:first-child {
+  flex: none;
+}
+
+.field-inline select,
+.field-inline input {
+  flex: 1;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: var(--touch);
+  padding: 8px 10px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-background);
+}
+
+textarea {
+  resize: vertical;
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 1px;
+}
+
+input[type='checkbox'] {
+  width: 22px;
+  height: 22px;
+  min-height: 0;
+  flex: none;
+  accent-color: var(--color-done);
+  margin: 0;
+}
+
+.check-inline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--touch);
+  cursor: pointer;
+}
+
+.check-confirm {
+  padding: 8px 12px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-soft-background);
+  font-weight: 600;
+}
+
+.money-input {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.money-input input {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.total-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 12px;
+  border-radius: var(--radius);
+  background: var(--color-soft-background);
+  font-size: 1.05rem;
+}
+
+.total-line strong {
+  font-size: 1.25rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.row-2,
+.row-3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.row-3 {
+  grid-template-columns: 2fr 1fr 1fr;
+}
+
+.row-title-order {
+  display: grid;
+  grid-template-columns: 1fr 80px;
+  gap: 8px;
+}
+
+/* ---------- 버튼 ---------- */
+.btn {
+  min-height: var(--touch);
+  padding: 8px 16px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-background);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn-primary {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-block {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.actions .btn {
+  flex: 1 1 140px;
+}
+
+.segmented {
+  display: flex;
+  gap: 6px;
+  margin: 8px 0 12px;
+}
+
+.seg {
+  flex: 1;
+  min-height: var(--touch);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-background);
+  cursor: pointer;
+}
+
+.seg.active {
+  border-color: var(--color-primary);
+  background: var(--color-soft-background);
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.sticky-action {
+  position: sticky;
+  bottom: 0;
+  padding: 8px 0;
+  background: var(--color-background);
+}
+
+/* ---------- 카드와 목록 ---------- */
+.card {
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  padding: 12px;
+  background: var(--color-background);
+  overflow-wrap: anywhere;
+}
+
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.badge {
+  flex: none;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: var(--radius);
+  border: 1px solid var(--color-line);
+  color: var(--color-sub-text);
+}
+
+.badge-requested {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.badge-done {
+  border-color: var(--color-done);
+  color: var(--color-done);
+}
+
+.badge-missing {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  background: var(--color-soft-background);
+}
+
+.hidden-item {
+  background: var(--color-soft-background);
+}
+
+.lines {
+  list-style: none;
+  margin: 8px 0;
+  padding: 0;
+}
+
+.lines li {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 0;
+  border-bottom: 1px dashed var(--color-line);
+}
+
+.note {
+  font-size: 0.92rem;
+}
+
+.checklist,
+.qty-list,
+.store-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.check-row {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-areas:
+    'box title'
+    'box meta';
+  column-gap: 12px;
+  align-items: center;
+  min-height: 56px;
+  padding: 8px 12px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.check-row input {
+  grid-area: box;
+}
+
+.check-title {
+  grid-area: title;
+  font-weight: 600;
+}
+
+.check-meta {
+  grid-area: meta;
+  font-size: 0.85rem;
+  color: var(--color-sub-text);
+}
+
+.check-row.checked {
+  background: var(--color-soft-background);
+}
+
+.check-row.checked .check-meta {
+  color: var(--color-done);
+  font-weight: 600;
+}
+
+.qty-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+}
+
+.qty-row.selected {
+  border-color: var(--color-done);
+  background: var(--color-soft-background);
+}
+
+.qty-name {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  font-weight: 600;
+}
+
+.qty-name small {
+  color: var(--color-sub-text);
+  font-weight: 400;
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+}
+
+.stepper button {
+  width: var(--touch);
+  height: var(--touch);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-background);
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.stepper button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.stepper output {
+  min-width: 36px;
+  text-align: center;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.amounts,
+.store-stats {
+  margin: 8px 0;
+}
+
+.amounts div,
+.store-stats div {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 0;
+}
+
+.amounts dt,
+.store-stats dt {
+  color: var(--color-sub-text);
+}
+
+.amounts dd,
+.store-stats dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.amount-total {
+  border-top: 1px solid var(--color-line);
+  margin-top: 4px;
+  padding-top: 8px !important;
+}
+
+.amount-total dd {
+  font-size: 1.15rem;
+}
+
+.logs {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+}
+
+.logs > li {
+  padding: 8px 0;
+  border-top: 1px solid var(--color-line);
+}
+
+.logs ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 8px;
+}
+
+.summary > div {
+  padding: 12px;
+  border-radius: var(--radius);
+  background: var(--color-soft-background);
+  display: flex;
+  flex-direction: column;
+}
+
+.summary-label {
+  font-size: 0.85rem;
+  color: var(--color-sub-text);
+}
+
+.summary-value {
+  font-size: 1.2rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.date-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.date-row .field {
+  flex: 1 1 200px;
+  margin-bottom: 0;
+}

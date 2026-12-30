@@ -1,0 +1,10 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "suage-prj-demo",
+  "compatibility_date": "2026-12-31",
+  // 정적 파일만 제공한다 (main 없음)
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  }
+}

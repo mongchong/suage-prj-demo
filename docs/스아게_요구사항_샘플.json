@@ -1,0 +1,1167 @@
+{
+  "format": "suage-requirements",
+  "version": 1,
+  "savedAt": "2026-12-31T00:31:00+09:00",
+  "isSample": true,
+  "sampleNotice": "가상 데이터로 채운 견본입니다. 실제 미팅 결과가 아니므로 미팅 후 answers와 build를 고쳐야 합니다.",
+  "answers": {
+    "v": {
+      "date": "2026-12-31",
+      "people": "사장님, 개발 담당 (가상)",
+      "writer": "개발 담당 (가상)",
+      "pain": "발주할 재료를 단톡방에 적다 보니 다른 대화에 묻혀 빠뜨리는 일이 생긴다. (가상)",
+      "now": [
+        "카톡",
+        "종이",
+        "포스"
+      ],
+      "nowMore": "발주와 매출은 마감 후 단톡방에 적고, 오픈·마감 확인은 종이에 표시한다. (가상)",
+      "want": "매장에 없어도 오늘 발주, 매출, 마감 여부를 휴대폰 한 화면에서 보고 싶다. (가상)",
+      "scope": "일부 매장",
+      "owners": "아니요",
+      "same": "예",
+      "stores": "3곳: A매장, B매장, C매장 (가상 이름)",
+      "first": "A매장",
+      "hq": "아직 모름",
+      "brand": "아직 모름",
+      "device": [
+        "개인 휴대폰",
+        "매장 태블릿"
+      ],
+      "u0_n": "1",
+      "u0_do": "지점 현황 확인, 발주 완료 처리, 품목·체크리스트·직원 관리",
+      "u0_see": "모든 매장의 모든 정보",
+      "u1_n": "3",
+      "u1_do": "자기 매장 발주 요청과 매출 보고 확인, 직원 업무 전부",
+      "u1_see": "자기 매장 정보와 매출",
+      "u2_n": "8",
+      "u2_do": "오픈·마감 체크, 발주 요청, 매출 마감 보고",
+      "u2_see": "자기 매장의 체크리스트와 발주. 매출은 본인이 오늘 쓴 보고만",
+      "imp_order": "상",
+      "imp_sales": "상",
+      "imp_status": "상",
+      "imp_checklist": "상",
+      "imp_login": "상",
+      "imp_notice": "중",
+      "imp_handover": "중",
+      "imp_shift": "하",
+      "imp_stock": "하",
+      "imp_manual": "하",
+      "imp_autoorder": "안 함",
+      "imp_poslink": "안 함",
+      "imp_wage": "안 함",
+      "memo_order": "1차에서 가장 먼저 만든다",
+      "memo_notice": "2차에서 검토",
+      "d_order_who": "마감 근무자",
+      "d_order_where": "사장님께 카톡으로 보내면 사장님이 거래처에 주문",
+      "d_order_until": "오후 10시",
+      "d_order_items": "약 30개. 1차에는 예시 6개로 시작",
+      "d_order_flow": "재료 확인 → 단톡방에 적기 → 사장님이 거래처에 주문",
+      "d_order_input": "품목, 수량, 전달할 말",
+      "d_order_approve": "사장님",
+      "d_order_screen": "품목별 수량, 요청한 사람과 시각, 처리 상태",
+      "d_order_alarm": "1차에는 알림 없이 지점 현황 화면에서 확인",
+      "d_sales_nums": [
+        "총매출",
+        "카드",
+        "현금",
+        "배달앱"
+      ],
+      "d_sales_posview": "아직 모름",
+      "d_sales_staff": "아니요",
+      "d_sales_flow": "포스 마감 → 금액 확인 → 단톡방에 보고",
+      "d_sales_input": "카드, 현금, 배달앱 금액과 특이사항. 합계는 자동 계산",
+      "d_sales_approve": "사장님",
+      "d_sales_screen": "날짜별·매장별 합계, 보고 여부, 고친 기록",
+      "d_sales_alarm": "1차에는 없음",
+      "d_status_flow": "매장마다 카톡으로 물어본다",
+      "d_status_input": "없음. 다른 화면에서 입력한 내용을 모아 보여준다",
+      "d_status_approve": "사장님",
+      "d_status_screen": "오늘 매출 합계, 매장별 보고 여부, 체크리스트 진행, 대기 중인 발주",
+      "d_status_alarm": "1차에는 없음",
+      "d_checklist_flow": "벽에 붙은 종이에 표시한다",
+      "d_checklist_input": "항목 체크",
+      "d_checklist_approve": "점장·매니저",
+      "d_checklist_screen": "오픈·마감 항목, 체크한 사람과 시각",
+      "d_checklist_alarm": "1차에는 없음",
+      "d_login_flow": "없음",
+      "d_login_input": "이메일과 비밀번호",
+      "d_login_approve": "사장님이 매장과 역할을 정해야 사용할 수 있음",
+      "d_login_screen": "로그인 화면, 승인 대기 안내",
+      "d_login_alarm": "없음",
+      "shot0": "이대로 좋음",
+      "shotm0": "내가 보낸 지난 요청도 볼 수 있으면 좋겠다 (가상)",
+      "shot1": "이대로 좋음",
+      "shot2": "고칠 것 있음",
+      "shotm2": "날짜를 바꿔 지난 기록도 보고 싶다 (가상)",
+      "materials": "발주 품목 목록, 오픈·마감 체크리스트",
+      "forbid": "레시피, 고객 정보, 주민등록번호, 계좌번호",
+      "seeSales": [
+        "사장님",
+        "점장·매니저"
+      ],
+      "pos": "확인 필요",
+      "orderTool": "거래처 카톡 (가상)",
+      "due": "12주 안에 A매장 시범 운영 (가상)",
+      "budget": "운영비는 무료 구간에서 시작 (가상)",
+      "pay": "협의 필요",
+      "server": "사장님 (가상)",
+      "check": "사장님, 2주에 한 번 30분 (가상)",
+      "keep": "협의 필요",
+      "own": "협의 필요",
+      "next": "2027-01-14",
+      "etc": "이 답변은 개발을 시작해보기 위한 가상 데이터다. 실제 미팅 결과가 아니다."
+    },
+    "custom": [],
+    "todo": [
+      {
+        "what": "실제 발주 품목과 단위 목록 받기",
+        "who": "사장님",
+        "when": "다음 미팅"
+      },
+      {
+        "what": "포스에서 매출을 휴대폰으로 볼 수 있는지 확인",
+        "who": "사장님",
+        "when": "다음 미팅"
+      },
+      {
+        "what": "로고와 색 사용 허락 확인",
+        "who": "사장님",
+        "when": "다음 미팅"
+      }
+    ],
+    "files": []
+  },
+  "build": {
+    "goal": "가상 답변을 바탕으로 기본 동작을 하는 모바일 웹앱 1차 버전을 만들어 배포한다. 시연과 검토용이며 실제 매장 데이터는 넣지 않는다.",
+    "instructionsForCodingAgent": [
+      "answers는 문진표 원본 답변이고 build는 그 답변을 개발용으로 풀어 쓴 명세다. 둘이 다르면 build를 따르고 차이를 알려준다.",
+      "answers와 build는 모두 가상 데이터에 근거한다. 확정된 요구사항처럼 README에 쓰지 않는다.",
+      "phases 순서대로 진행하고, 단계마다 done 조건을 확인한 뒤 커밋한다.",
+      "outOfScope에 있는 기능은 만들지 않는다.",
+      "화면 문구, 오류 메시지, README는 한국어로 쓴다. 코드 이름은 영어로 쓴다.",
+      "패키지는 설치 시점의 안정 버전을 쓰고 lockfile을 커밋한다. 설정 방법이 기억과 다르면 공식 문서를 따른다.",
+      "계정 생성, 키 발급, 결제, 대시보드 설정처럼 사람이 해야 하는 일은 멈추고 순서를 안내한다."
+    ],
+    "stack": {
+      "frontend": "React + TypeScript + Vite, 클라이언트 렌더링 SPA",
+      "routing": "React Router",
+      "data": "@supabase/supabase-js를 브라우저에서 직접 사용. 별도 API 서버 없음",
+      "styling": "일반 CSS와 CSS 변수. UI 라이브러리 없음",
+      "backend": "Supabase (Postgres, Auth, Row Level Security)",
+      "hosting": "Cloudflare Workers Static Assets",
+      "repo": "GitHub 비공개 저장소",
+      "ci": "GitHub Actions에서 타입 검사, 테스트, 빌드. 배포는 Cloudflare의 GitHub 연동(Workers Builds)이 맡는다",
+      "node": "현재 LTS"
+    },
+    "environment": {
+      "frontendVars": [
+        {
+          "name": "VITE_SUPABASE_URL",
+          "note": "빌드할 때 필요. 로컬은 .env.local, 배포는 Cloudflare 빌드 변수"
+        },
+        {
+          "name": "VITE_SUPABASE_PUBLISHABLE_KEY",
+          "note": "sb_publishable_ 로 시작하는 공개용 키. 예전 anon 키는 쓰지 않는다"
+        }
+      ],
+      "neverInFrontendOrRepo": [
+        "sb_secret_ 키",
+        "service_role 키",
+        "DB 비밀번호",
+        "Supabase access token",
+        "시연 계정 비밀번호"
+      ],
+      "files": [
+        ".env.example에는 이름만 적는다",
+        ".env.local은 .gitignore에 넣는다"
+      ],
+      "wrangler": {
+        "assets.directory": "./dist",
+        "assets.not_found_handling": "single-page-application",
+        "compatibility_date": "작업 당일 날짜",
+        "main": "없음 (정적 파일만 제공)"
+      }
+    },
+    "businessRules": {
+      "timezone": "Asia/Seoul",
+      "businessDate": "영업일은 새벽 5시에 바뀐다. 새벽 1시에 한 마감 보고는 전날 영업일로 저장한다. DB 함수 current_business_date()에서 (now() at time zone 'Asia/Seoul' - interval '5 hours')::date 로 계산하고, 프런트는 이 함수를 불러 쓴다.",
+      "money": "원 단위 정수. 음수 금지. 화면에는 천 단위 쉼표를 넣는다",
+      "salesTotal": "총매출 = 카드 + 현금 + 배달앱. DB generated column으로 계산하고 직접 입력받지 않는다",
+      "order": "최소 1개 품목, 수량은 0보다 커야 한다. 상태는 requested → done 또는 requested → cancelled 만 허용한다. 취소는 요청한 본인이나 사장님만, 완료는 사장님만 한다",
+      "salesEdit": "직원은 본인이 쓴 현재 영업일 보고만 고칠 수 있다. 고칠 때마다 이전 값과 새 값을 기록한다",
+      "duplicateSales": "같은 매장, 같은 영업일 보고는 하나만 있다. 이미 있으면 \"이미 보고된 날짜입니다\"라고 알린다",
+      "newAccount": "새 계정은 is_active=false, role=staff로 시작한다. 사장님이 매장과 역할을 정하고 켜야 데이터를 볼 수 있다"
+    },
+    "roles": [
+      {
+        "id": "owner",
+        "label": "사장님",
+        "storeId": null
+      },
+      {
+        "id": "manager",
+        "label": "점장·매니저",
+        "storeId": "필수"
+      },
+      {
+        "id": "staff",
+        "label": "직원·알바",
+        "storeId": "필수"
+      }
+    ],
+    "database": {
+      "schema": "public",
+      "migrationTool": "Supabase CLI (supabase/migrations)",
+      "enums": {
+        "app_role": [
+          "owner",
+          "manager",
+          "staff"
+        ],
+        "checklist_kind": [
+          "open",
+          "close"
+        ],
+        "order_status": [
+          "requested",
+          "done",
+          "cancelled"
+        ]
+      },
+      "tables": [
+        {
+          "name": "stores",
+          "columns": [
+            {
+              "name": "id",
+              "type": "uuid",
+              "pk": true,
+              "default": "gen_random_uuid()"
+            },
+            {
+              "name": "name",
+              "type": "text",
+              "notNull": true,
+              "unique": true
+            },
+            {
+              "name": "is_active",
+              "type": "boolean",
+              "notNull": true,
+              "default": true
+            },
+            {
+              "name": "created_at",
+              "type": "timestamptz",
+              "notNull": true,
+              "default": "now()"
+            }
+          ]
+        },
+        {
+          "name": "profiles",
+          "columns": [
+            {
+              "name": "id",
+              "type": "uuid",
+              "pk": true,
+              "references": "auth.users.id",
+              "onDelete": "cascade"
+            },
+            {
+              "name": "display_name",
+              "type": "text",
+              "notNull": true
+            },
+            {
+              "name": "role",
+              "type": "app_role",
+              "notNull": true,
+              "default": "staff"
+            },
+            {
+              "name": "store_id",
+              "type": "uuid",
+              "references": "stores.id"
+            },
+            {
+              "name": "is_active",
+              "type": "boolean",
+              "notNull": true,
+              "default": false
+            },
+            {
+              "name": "created_at",
+              "type": "timestamptz",
+              "notNull": true,
+              "default": "now()"
+            }
+          ],
+          "checks": [
+            "is_active = false or role = 'owner' or store_id is not null"
+          ]
+        },
+        {
+          "name": "checklist_items",
+          "columns": [
+            {
+              "name": "id",
+              "type": "uuid",
+              "pk": true,
+              "default": "gen_random_uuid()"
+            },
+            {
+              "name": "store_id",
+              "type": "uuid",
+              "references": "stores.id",
+              "notNull": true
+            },
+            {
+              "name": "kind",
+              "type": "checklist_kind",
+              "notNull": true
+            },
+            {
+              "name": "title",
+              "type": "text",
+              "notNull": true
+            },
+            {
+              "name": "sort_order",
+              "type": "integer",
+              "notNull": true,
+              "default": 0
+            },
+            {
+              "name": "is_active",
+              "type": "boolean",
+              "notNull": true,
+              "default": true
+            }
+          ]
+        },
+        {
+          "name": "checklist_checks",
+          "columns": [
+            {
+              "name": "id",
+              "type": "uuid",
+              "pk": true,
+              "default": "gen_random_uuid()"
+            },
+            {
+              "name": "item_id",
+              "type": "uuid",
+              "references": "checklist_items.id",
+              "notNull": true
+            },
+            {
+              "name": "store_id",
+              "type": "uuid",
+              "references": "stores.id",
+              "notNull": true
+            },
+            {
+              "name": "business_date",
+              "type": "date",
+              "notNull": true
+            },
+            {
+              "name": "checked_by",
+              "type": "uuid",
+              "references": "profiles.id",
+              "notNull": true
+            },
+            {
+              "name": "checked_at",
+              "type": "timestamptz",
+              "notNull": true,
+              "default": "now()"
+            }
+          ],
+          "unique": [
+            [
+              "item_id",
+              "business_date"
+            ]
+          ],
+          "note": "store_id는 item의 store_id와 같아야 한다. 복합 외래키나 트리거로 막는다"
+        },
+        {
+          "name": "order_items",
+          "columns": [
+            {
+              "name": "id",
+              "type": "uuid",
+              "pk": true,
+              "default": "gen_random_uuid()"
+            },
+            {
+              "name": "name",
+              "type": "text",
+              "notNull": true,
+              "unique": true
+            },
+            {
+              "name": "unit",
+              "type": "text",
+              "notNull": true
+            },
+            {
+              "name": "sort_order",
+              "type": "integer",
+              "notNull": true,
+              "default": 0
+            },
+            {
+              "name": "is_active",
+              "type": "boolean",
+              "notNull": true,
+              "default": true
+            }
+          ],
+          "note": "모든 매장이 같은 품목 목록을 쓴다"
+        },
+        {
+          "name": "order_requests",
+          "columns": [
+            {
+              "name": "id",
+              "type": "uuid",
+              "pk": true,
+              "default": "gen_random_uuid()"
+            },
+            {
+              "name": "store_id",
+              "type": "uuid",
+              "references": "stores.id",
+              "notNull": true
+            },
+            {
+              "name": "business_date",
+              "type": "date",
+              "notNull": true
+            },
+            {
+              "name": "status",
+              "type": "order_status",
+              "notNull": true,
+              "default": "requested"
+            },
+            {
+              "name": "note",
+              "type": "text",
+              "maxLength": 500
+            },
+            {
+              "name": "requested_by",
+              "type": "uuid",
+              "references": "profiles.id",
+              "notNull": true
+            },
+            {
+              "name": "created_at",
+              "type": "timestamptz",
+              "notNull": true,
+              "default": "now()"
+            },
+            {
+              "name": "closed_by",
+              "type": "uuid",
+              "references": "profiles.id"
+            },
+            {
+              "name": "closed_at",
+              "type": "timestamptz"
+            }
+          ],
+          "indexes": [
+            [
+              "store_id",
+              "business_date"
+            ],
+            [
+              "status"
+            ]
+          ]
+        },
+        {
+          "name": "order_request_lines",
+          "columns": [
+            {
+              "name": "id",
+              "type": "uuid",
+              "pk": true,
+              "default": "gen_random_uuid()"
+            },
+            {
+              "name": "request_id",
+              "type": "uuid",
+              "references": "order_requests.id",
+              "notNull": true,
+              "onDelete": "cascade"
+            },
+            {
+              "name": "order_item_id",
+              "type": "uuid",
+              "references": "order_items.id",
+              "notNull": true
+            },
+            {
+              "name": "item_name",
+              "type": "text",
+              "notNull": true,
+              "note": "요청 당시 이름"
+            },
+            {
+              "name": "unit",
+              "type": "text",
+              "notNull": true,
+              "note": "요청 당시 단위"
+            },
+            {
+              "name": "quantity",
+              "type": "integer",
+              "notNull": true,
+              "check": "between 1 and 999"
+            }
+          ],
+          "unique": [
+            [
+              "request_id",
+              "order_item_id"
+            ]
+          ]
+        },
+        {
+          "name": "sales_reports",
+          "columns": [
+            {
+              "name": "id",
+              "type": "uuid",
+              "pk": true,
+              "default": "gen_random_uuid()"
+            },
+            {
+              "name": "store_id",
+              "type": "uuid",
+              "references": "stores.id",
+              "notNull": true
+            },
+            {
+              "name": "business_date",
+              "type": "date",
+              "notNull": true
+            },
+            {
+              "name": "card",
+              "type": "bigint",
+              "notNull": true,
+              "default": 0,
+              "check": ">= 0"
+            },
+            {
+              "name": "cash",
+              "type": "bigint",
+              "notNull": true,
+              "default": 0,
+              "check": ">= 0"
+            },
+            {
+              "name": "delivery",
+              "type": "bigint",
+              "notNull": true,
+              "default": 0,
+              "check": ">= 0"
+            },
+            {
+              "name": "total",
+              "type": "bigint",
+              "generated": "card + cash + delivery"
+            },
+            {
+              "name": "note",
+              "type": "text",
+              "maxLength": 500
+            },
+            {
+              "name": "reported_by",
+              "type": "uuid",
+              "references": "profiles.id",
+              "notNull": true
+            },
+            {
+              "name": "created_at",
+              "type": "timestamptz",
+              "notNull": true,
+              "default": "now()"
+            },
+            {
+              "name": "updated_at",
+              "type": "timestamptz",
+              "notNull": true,
+              "default": "now()"
+            }
+          ],
+          "unique": [
+            [
+              "store_id",
+              "business_date"
+            ]
+          ]
+        },
+        {
+          "name": "sales_report_logs",
+          "columns": [
+            {
+              "name": "id",
+              "type": "uuid",
+              "pk": true,
+              "default": "gen_random_uuid()"
+            },
+            {
+              "name": "report_id",
+              "type": "uuid",
+              "references": "sales_reports.id",
+              "notNull": true
+            },
+            {
+              "name": "changed_by",
+              "type": "uuid",
+              "references": "profiles.id",
+              "notNull": true
+            },
+            {
+              "name": "changed_at",
+              "type": "timestamptz",
+              "notNull": true,
+              "default": "now()"
+            },
+            {
+              "name": "before",
+              "type": "jsonb",
+              "notNull": true
+            },
+            {
+              "name": "after",
+              "type": "jsonb",
+              "notNull": true
+            }
+          ],
+          "note": "트리거로만 쌓인다. 앱에서 직접 쓰거나 지울 수 없다"
+        }
+      ],
+      "functions": [
+        {
+          "name": "current_business_date()",
+          "returns": "date"
+        },
+        {
+          "name": "my_role(), my_store_id()",
+          "purpose": "RLS에서 쓰는 도우미. is_active인 본인 프로필만 본다. profiles 정책의 무한 재귀를 피하려고 security definer로 만든다"
+        },
+        {
+          "name": "handle_new_user()",
+          "purpose": "auth.users에 새 계정이 생기면 profiles 행을 만든다. 역할과 매장은 user_metadata에서 읽지 않는다"
+        },
+        {
+          "name": "create_order_request(p_store_id, p_note, p_lines jsonb)",
+          "purpose": "요청과 품목을 한 번에 저장한다. 하나라도 틀리면 모두 취소한다. 권한, 활성 품목, 수량을 함수 안에서 검사하고 요청자와 영업일은 서버에서 정한다"
+        },
+        {
+          "name": "close_order_request(p_id, p_status)",
+          "purpose": "상태 변경 규칙과 권한을 검사하고 closed_by, closed_at을 남긴다"
+        }
+      ],
+      "functionSafety": [
+        "security definer 함수는 search_path를 빈 값으로 고정하고 객체 이름에 스키마를 붙인다",
+        "public과 anon의 execute 권한을 회수하고 필요한 함수만 authenticated에 준다"
+      ],
+      "access": {
+        "mustDo": [
+          "모든 테이블에 RLS를 켠다",
+          "새 테이블은 Data API에 자동으로 열리지 않으므로 마이그레이션에서 authenticated에 필요한 GRANT를 직접 준다",
+          "anon에는 어떤 테이블 권한도 주지 않는다",
+          "화면에서 버튼을 숨기는 것만으로 권한을 처리하지 않는다"
+        ],
+        "commonCondition": "is_active인 계정만 허용. staff와 manager는 자기 store_id 행만, owner는 모든 매장",
+        "matrix": [
+          {
+            "table": "stores",
+            "select": "owner 전체, 나머지는 자기 매장",
+            "insert": "owner",
+            "update": "owner",
+            "delete": "없음"
+          },
+          {
+            "table": "profiles",
+            "select": "본인은 비활성이어도 자기 행, owner 전체, manager는 자기 매장",
+            "insert": "트리거만",
+            "update": "owner만",
+            "delete": "없음",
+            "note": "본인이 자기 역할, 매장, 활성 상태를 바꿀 수 없어야 한다. 마지막 활성 owner는 끄거나 강등할 수 없다"
+          },
+          {
+            "table": "checklist_items",
+            "select": "자기 매장",
+            "insert": "owner",
+            "update": "owner",
+            "delete": "없음 (is_active로 숨김)"
+          },
+          {
+            "table": "checklist_checks",
+            "select": "자기 매장",
+            "insert": "자기 매장, 현재 영업일, checked_by는 본인",
+            "update": "없음",
+            "delete": "현재 영업일의 본인 체크만"
+          },
+          {
+            "table": "order_items",
+            "select": "활성 계정 전체",
+            "insert": "owner",
+            "update": "owner",
+            "delete": "없음 (is_active로 숨김)"
+          },
+          {
+            "table": "order_requests, order_request_lines",
+            "select": "자기 매장",
+            "insert": "create_order_request 함수만",
+            "update": "close_order_request 함수만",
+            "delete": "없음"
+          },
+          {
+            "table": "sales_reports",
+            "select": "owner 전체, manager 자기 매장, staff는 본인이 쓴 현재 영업일 보고만",
+            "insert": "자기 매장, 현재 영업일, reported_by는 본인",
+            "update": "owner, 자기 매장 manager, staff는 본인의 현재 영업일 보고만. store_id, business_date, reported_by는 바꿀 수 없음",
+            "delete": "없음"
+          },
+          {
+            "table": "sales_report_logs",
+            "select": "owner 전체, manager 자기 매장",
+            "insert": "트리거만",
+            "update": "없음",
+            "delete": "없음"
+          }
+        ]
+      }
+    },
+    "auth": {
+      "method": "이메일과 비밀번호",
+      "publicSignup": false,
+      "accountCreation": "1차에는 관리자가 Supabase 대시보드에서 계정을 만든다. 앱 안에서 계정을 만드는 기능은 넣지 않는다",
+      "firstOwner": "첫 사장님 계정은 대시보드에서 만든 뒤 SQL Editor에서 role=owner, is_active=true로 바꾼다. 방법을 README에 적는다",
+      "inactiveScreen": "비활성 계정은 \"사장님 승인을 기다리고 있습니다\" 화면만 본다"
+    },
+    "screens": [
+      {
+        "path": "/login",
+        "name": "로그인",
+        "roles": [
+          "모두"
+        ],
+        "elements": [
+          "이메일",
+          "비밀번호",
+          "로그인 버튼"
+        ],
+        "states": [
+          "틀린 정보",
+          "네트워크 오류"
+        ]
+      },
+      {
+        "path": "/",
+        "name": "첫 화면",
+        "roles": [
+          "owner",
+          "manager",
+          "staff"
+        ],
+        "behavior": "owner와 manager는 /status, staff는 /checklist로 보낸다"
+      },
+      {
+        "path": "/checklist",
+        "name": "오픈·마감 체크리스트",
+        "roles": [
+          "owner",
+          "manager",
+          "staff"
+        ],
+        "elements": [
+          "오픈/마감 전환",
+          "항목 체크",
+          "체크한 사람과 시각",
+          "진행 수"
+        ]
+      },
+      {
+        "path": "/orders/new",
+        "name": "발주 요청",
+        "roles": [
+          "owner",
+          "manager",
+          "staff"
+        ],
+        "elements": [
+          "품목 찾기",
+          "품목별 − 수량 +",
+          "전달할 말",
+          "\"n개 품목 요청 보내기\" 버튼"
+        ],
+        "states": [
+          "고른 품목이 없으면 버튼 비활성",
+          "보내는 중에는 두 번 눌리지 않음"
+        ]
+      },
+      {
+        "path": "/orders",
+        "name": "발주 내역",
+        "roles": [
+          "owner",
+          "manager",
+          "staff"
+        ],
+        "elements": [
+          "상태별 목록",
+          "요청 상세",
+          "owner만 보이는 \"발주 완료로 바꾸기\"",
+          "요청 취소"
+        ]
+      },
+      {
+        "path": "/sales",
+        "name": "매출 마감 보고",
+        "roles": [
+          "owner",
+          "manager",
+          "staff"
+        ],
+        "elements": [
+          "카드",
+          "현금",
+          "배달앱",
+          "자동 합계",
+          "\"포스 금액과 같은지 확인했어요\" 체크",
+          "특이사항",
+          "\"마감 보고 보내기\" 버튼"
+        ],
+        "states": [
+          "확인 체크 전에는 버튼 비활성",
+          "이미 보고됨",
+          "고치기"
+        ]
+      },
+      {
+        "path": "/status",
+        "name": "지점 현황",
+        "roles": [
+          "owner",
+          "manager"
+        ],
+        "elements": [
+          "날짜 고르기 (기본값은 현재 영업일)",
+          "매출 합계와 \"n곳 중 n곳 보고\"",
+          "매장별 매출, 보고 여부, 체크리스트 진행, 대기 발주 수",
+          "확인할 발주 목록"
+        ],
+        "note": "manager는 자기 매장만 보인다. 보고가 없는 매장은 0원이 아니라 \"미입력\"으로 표시한다"
+      },
+      {
+        "path": "/admin",
+        "name": "관리",
+        "roles": [
+          "owner"
+        ],
+        "elements": [
+          "발주 품목 추가·수정·숨김",
+          "체크리스트 항목 추가·수정·숨김",
+          "직원 이름·매장·역할·활성 상태"
+        ]
+      }
+    ],
+    "commonStates": [
+      "불러오는 중",
+      "비어 있음",
+      "오류와 다시 시도",
+      "권한 없음",
+      "로그인 만료",
+      "저장 실패 시 입력값 유지"
+    ],
+    "design": {
+      "target": "휴대폰 우선. 360px 너비에서 가로 스크롤이 없어야 한다. 태블릿에서도 쓸 수 있어야 한다",
+      "colors": {
+        "primary": "#C31F13",
+        "background": "#FFFFFF",
+        "text": "#1C1A19",
+        "subText": "#66605D",
+        "line": "#DDD7D4",
+        "softBackground": "#F6F2F0",
+        "done": "#3E6B2B"
+      },
+      "rules": [
+        "상단은 primary 바탕에 흰 글자",
+        "모서리 반경은 3~4px",
+        "버튼과 체크 영역은 높이 44px 이상",
+        "상태를 색만으로 구분하지 않고 글자도 함께 쓴다",
+        "이모지를 쓰지 않는다",
+        "색은 CSS 변수로 두어 나중에 바꿀 수 있게 한다"
+      ],
+      "logo": "사용 허락 전이므로 스아게 로고를 넣지 않는다. 앱 이름은 \"지점관리 (시범용)\"으로 쓴다",
+      "reference": "https://www.figma.com/design/5S4wFk1qo44He8NAVdfvke"
+    },
+    "seed": {
+      "note": "모두 가상 데이터. 실제 매장 이름, 금액, 직원 이름을 넣지 않는다",
+      "stores": [
+        "A매장",
+        "B매장",
+        "C매장"
+      ],
+      "checklistPerStore": {
+        "open": [
+          "가스와 전기 확인",
+          "냉장고 온도 확인",
+          "재료 상태 확인",
+          "테이블과 바닥 정리",
+          "포스 켜기"
+        ],
+        "close": [
+          "가스 잠금",
+          "남은 재료 정리",
+          "설거지와 주방 청소",
+          "포스 마감",
+          "문단속"
+        ]
+      },
+      "orderItems": [
+        {
+          "name": "닭다리",
+          "unit": "박스"
+        },
+        {
+          "name": "브로콜리",
+          "unit": "kg"
+        },
+        {
+          "name": "쌀 20kg",
+          "unit": "포"
+        },
+        {
+          "name": "단호박",
+          "unit": "통"
+        },
+        {
+          "name": "가지",
+          "unit": "kg"
+        },
+        {
+          "name": "연근",
+          "unit": "kg"
+        }
+      ],
+      "demoAccounts": [
+        {
+          "email": "owner@example.com",
+          "name": "사장님 예시",
+          "role": "owner",
+          "store": null
+        },
+        {
+          "email": "manager-a@example.com",
+          "name": "점장 예시",
+          "role": "manager",
+          "store": "A매장"
+        },
+        {
+          "email": "staff-a@example.com",
+          "name": "직원 예시 A",
+          "role": "staff",
+          "store": "A매장"
+        },
+        {
+          "email": "staff-b@example.com",
+          "name": "직원 예시 B",
+          "role": "staff",
+          "store": "B매장"
+        }
+      ],
+      "demoAccountNote": "비밀번호는 만드는 사람이 직접 정하고 저장소나 이 파일에 적지 않는다",
+      "todayExample": [
+        {
+          "store": "A매장",
+          "checksDone": 10,
+          "sales": {
+            "card": 842000,
+            "cash": 96000,
+            "delivery": 215000,
+            "total": 1153000
+          },
+          "order": {
+            "status": "requested",
+            "lines": [
+              {
+                "item": "닭다리",
+                "quantity": 2
+              },
+              {
+                "item": "브로콜리",
+                "quantity": 3
+              },
+              {
+                "item": "쌀 20kg",
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        {
+          "store": "B매장",
+          "checksDone": 8,
+          "sales": null,
+          "order": null
+        },
+        {
+          "store": "C매장",
+          "checksDone": 10,
+          "sales": {
+            "card": 700000,
+            "cash": 80000,
+            "delivery": 200000,
+            "total": 980000
+          },
+          "order": null
+        }
+      ],
+      "expectedStatus": {
+        "totalSales": 2133000,
+        "reportedStores": 2,
+        "storeCount": 3,
+        "pendingOrders": 1
+      }
+    },
+    "phases": [
+      {
+        "n": 1,
+        "name": "뼈대",
+        "work": [
+          "프로젝트 생성",
+          "환경 변수",
+          "라우팅과 공통 화면",
+          "GitHub Actions"
+        ],
+        "done": "로컬 빌드와 CI가 통과한다"
+      },
+      {
+        "n": 2,
+        "name": "DB와 권한",
+        "work": [
+          "마이그레이션",
+          "RLS와 GRANT",
+          "함수와 트리거",
+          "예시 데이터",
+          "권한 테스트"
+        ],
+        "done": "acceptance의 권한 항목이 자동 테스트로 통과한다"
+      },
+      {
+        "n": 3,
+        "name": "로그인과 관리",
+        "work": [
+          "로그인",
+          "승인 대기",
+          "관리 화면"
+        ],
+        "done": "역할별로 들어갈 수 있는 화면이 다르다"
+      },
+      {
+        "n": 4,
+        "name": "직원 업무",
+        "work": [
+          "체크리스트",
+          "발주 요청과 내역",
+          "매출 보고"
+        ],
+        "done": "직원 계정으로 하루 업무를 끝까지 할 수 있다"
+      },
+      {
+        "n": 5,
+        "name": "지점 현황",
+        "work": [
+          "현황 화면",
+          "발주 완료 처리"
+        ],
+        "done": "예시 데이터로 expectedStatus와 같은 숫자가 나온다"
+      },
+      {
+        "n": 6,
+        "name": "배포",
+        "work": [
+          "Supabase 운영 프로젝트에 마이그레이션 적용",
+          "Cloudflare와 GitHub 연결",
+          "README 작성"
+        ],
+        "done": "배포 주소에서 새로고침해도 화면이 열리고 acceptance를 모두 통과한다"
+      }
+    ],
+    "acceptance": {
+      "permission": [
+        "로그인하지 않으면 어떤 테이블도 읽을 수 없다",
+        "A매장 직원은 B매장의 발주, 체크리스트, 매출을 API로 직접 요청해도 볼 수 없다",
+        "직원은 자기 role, store_id, is_active를 바꿀 수 없다",
+        "직원은 다른 직원이 쓴 매출 보고를 볼 수 없다",
+        "직원은 발주를 완료로 바꿀 수 없다",
+        "비활성 계정은 자기 프로필 말고는 아무것도 볼 수 없다",
+        "reported_by, requested_by, checked_by를 다른 사람으로 넣으면 거부된다"
+      ],
+      "function": [
+        "수량 0인 품목만 있으면 발주를 보낼 수 없다",
+        "842000 + 96000 + 215000 은 1,153,000원으로 표시된다",
+        "같은 매장과 영업일에 매출을 두 번 보고할 수 없다",
+        "매출을 고치면 이전 값과 새 값이 기록된다",
+        "한국 시간 새벽 1시 보고는 전날 영업일로, 새벽 5시 보고는 당일 영업일로 저장된다",
+        "보고하지 않은 매장은 \"미입력\"으로 나온다"
+      ],
+      "deploy": [
+        "/status 주소를 직접 열어도 404가 나오지 않는다",
+        "빌드 결과물에 sb_secret_ 또는 service_role 키가 없다",
+        "360px 너비에서 가로 스크롤이 없다"
+      ]
+    },
+    "outOfScope": [
+      "공지사항",
+      "인수인계 메모",
+      "근무표",
+      "재고·유통기한",
+      "업무 매뉴얼",
+      "거래처 자동 발주",
+      "포스·배달앱 연동",
+      "출퇴근·급여",
+      "푸시 알림",
+      "앱스토어 앱",
+      "앱 안에서 계정 생성",
+      "로고"
+    ],
+    "humanSetup": [
+      "GitHub 비공개 저장소 만들기",
+      "Supabase 프로젝트 만들고 공개 회원가입 끄기",
+      "Supabase 대시보드에서 시연 계정 만들기",
+      "Cloudflare에서 GitHub 저장소 연결하고 빌드 명령(npm run build), 배포 명령(npx wrangler deploy), 빌드 변수 2개 넣기",
+      "Supabase Auth의 Site URL을 배포 주소로 바꾸기"
+    ],
+    "operationNotes": [
+      "Supabase 무료 프로젝트는 일주일 정도 사용이 적으면 멈출 수 있다. 시연 전날 열어보고, 실제 운영 전에는 유료 전환과 백업을 검토한다",
+      "실제 매장에서 쓰기 전에 직원 개인정보 안내와 매출 접근 권한을 사장님과 확정한다"
+    ],
+    "assumptionsToConfirm": [
+      "매장 수와 이름",
+      "사장님 한 분이 모든 매장을 운영하는지",
+      "매장마다 품목이 같은지",
+      "영업일이 새벽 5시에 바뀌는 기준이 맞는지",
+      "직원이 매출을 어디까지 봐도 되는지",
+      "발주 완료 처리를 점장도 할 수 있는지",
+      "스아게 색과 로고 사용 허락",
+      "포스에서 매출을 이미 휴대폰으로 볼 수 있는지"
+    ]
+  }
+}
